@@ -1,0 +1,30 @@
+
+--Find total bills rushing yards
+
+select sum(rushing_yards)
+from bills
+where season_type = 'REG' and rush_attempt = 1 and posteam = 'BUF';
+
+
+
+
+
+--Find total offensive plays
+
+select count(*)
+from bills
+where season_type = 'REG'  and posteam = 'BUF' and (rush_attempt = 1 or pass_attempt = 1) and play_type != 'qb_spike';
+
+--Find total bills passing yards
+
+select week, sum(yards_gained)
+from bills
+where season_type = 'REG'  and posteam = 'BUF' and pass_attempt = 1 and two_point_attempt = 0
+
+
+
+select week,sum(rushing_yards)
+from bills
+where season_type = 'REG' and rush_attempt = 1 and posteam = 'BUF'
+group by week
+order by sum(rushing_yards) desc;
